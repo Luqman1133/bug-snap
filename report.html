@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bug Snap: report</title>
+  <link rel="stylesheet" href="report.css" />
+</head>
+<body>
+  <div class="app">
+    <section class="left">
+      <div class="tools" id="tools">
+        <button data-tool="arrow" class="tool on" title="Arrow">&#8599; Arrow</button>
+        <button data-tool="rect" class="tool" title="Rectangle">&#9645; Box</button>
+        <button data-tool="pen" class="tool" title="Freehand">&#9998; Pen</button>
+        <button data-tool="text" class="tool" title="Text">T Text</button>
+        <button data-tool="hide" class="tool" title="Black out private data">&#9632; Hide</button>
+        <span class="sep"></span>
+        <span class="colors" id="colors">
+          <button data-color="#ef4444" class="c on" style="background:#ef4444" title="Red"></button>
+          <button data-color="#f59e0b" class="c" style="background:#f59e0b" title="Orange"></button>
+          <button data-color="#22c55e" class="c" style="background:#22c55e" title="Green"></button>
+          <button data-color="#3b82f6" class="c" style="background:#3b82f6" title="Blue"></button>
+        </span>
+        <span class="sep"></span>
+        <button id="undo" title="Undo (Ctrl+Z)">&#8630; Undo</button>
+        <button id="clear" title="Remove all annotations">Clear</button>
+      </div>
+      <div class="canvas-wrap" id="wrap">
+        <canvas id="canvas"></canvas>
+      </div>
+      <div class="hint">Tip: use <b>Hide</b> to black out emails, names or tokens before sharing. Hidden areas are permanently covered in the exported image.</div>
+    </section>
+
+    <aside class="right">
+      <h1>Bug Snap</h1>
+
+      <label>Title <input id="title" type="text" placeholder="Short summary of the problem" /></label>
+      <label>Severity
+        <select id="severity">
+          <option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option>
+        </select>
+      </label>
+      <label>Steps to reproduce <textarea id="steps" rows="4" placeholder="1. Go to...&#10;2. Click..."></textarea></label>
+      <label>Expected result <textarea id="expected" rows="2"></textarea></label>
+      <label>Actual result <textarea id="actual" rows="2"></textarea></label>
+
+      <details open>
+        <summary>Environment (auto-captured)</summary>
+        <dl id="env" class="env"></dl>
+      </details>
+
+      <details id="log-box" open>
+        <summary>Console &amp; network errors <span id="log-count" class="badge">0</span></summary>
+        <div id="logs" class="logs"></div>
+        <label class="inline"><input type="checkbox" id="include-logs" checked /> Include in report</label>
+      </details>
+
+      <div class="actions">
+        <button id="copy-img" class="primary">Copy screenshot</button>
+        <button id="dl-img">Download PNG</button>
+        <button id="copy-md" class="primary">Copy report (Markdown)</button>
+        <button id="copy-jira">Copy for Jira</button>
+      </div>
+      <p class="muted">Tip: copy the screenshot, then paste it into your ticket or chat. Copy the report text separately.</p>
+    </aside>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+  <script src="report.js"></script>
+</body>
+</html>

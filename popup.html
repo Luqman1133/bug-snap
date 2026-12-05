@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Bug Snap</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" width="32" height="32" alt="" />
+    <div><h1>Bug Snap</h1><div class="sub" id="host">&nbsp;</div></div>
+  </header>
+
+  <button id="capture" class="big">&#128247; Capture &amp; report</button>
+
+  <section class="rec" id="rec-idle">
+    <div class="rec-title">Catch console errors too</div>
+    <p>Start recording, reproduce the bug on the page, then open Bug Snap again and capture. Errors and failed requests are attached automatically.</p>
+    <button id="rec-start">Start recording errors</button>
+  </section>
+
+  <section class="rec on" id="rec-on" hidden>
+    <div class="rec-title"><span class="dot"></span> Recording <span id="rec-n">0</span> events</div>
+    <p>Reproduce the bug now, then press Capture. Recording stops if you reload the page.</p>
+    <button id="rec-stop">Stop recording</button>
+  </section>
+
+  <div id="notice" class="notice" hidden></div>
+  <script src="popup.js"></script>
+</body>
+</html>

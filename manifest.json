@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Bug Snap",
+  "version": "1.0.0",
+  "description": "Capture a screenshot, annotate it, auto-attach browser info and console errors, then copy a ready bug report for Jira or GitHub.",
+  "permissions": ["activeTab", "scripting", "storage", "clipboardWrite"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Capture a bug"
+  },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+}
